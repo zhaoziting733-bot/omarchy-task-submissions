@@ -1,0 +1,18 @@
+schema_version = "1.4"
+artifacts = ["/app/build-core.sh", "/app/rebuild.sh"]
+
+[metadata]
+track = "benchmark"
+category = "sysops"
+difficulty = "hard"
+tags = ["omarchy", "mise", "go", "bash", "package-fallback"]
+source = "https://github.com/omacom/omarchy/issues/25530"
+difficulty_explanation = "A probe in the caller's project gives the wrong answer for both active and inactive modules. A real compiler can fail after writing an executable. Update can keep an old core only at the same revision, while link must defer both replacements and removals until the last module is viable."
+
+[environment]
+network_mode = "no-network"
+
+[verifier]
+environment_mode = "separate"
+network_mode = "no-network"
+timeout_sec = 60
