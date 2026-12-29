@@ -1,0 +1,18 @@
+schema_version = "1.4"
+artifacts = ["/app/palette.py", "/app/switch.py"]
+
+[metadata]
+track = "benchmark"
+category = "desktop-dev"
+difficulty = "hard"
+tags = ["tmux", "foot", "themes", "terminal", "nonblocking-io"]
+source = "https://github.com/omacom/omarchy/issues/25238"
+difficulty_explanation = "A timeout on each pane still lets the first stopped pane consume the budget. A single nonblocking write can leave a terminal holding half a control sequence. A transiently full pane must recover without duplicating the prefix or delaying a ready peer."
+
+[environment]
+network_mode = "no-network"
+
+[verifier]
+environment_mode = "separate"
+network_mode = "no-network"
+timeout_sec = 60
