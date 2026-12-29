@@ -1,0 +1,18 @@
+schema_version = "1.4"
+artifacts = ["/app/office_kind.py", "/app/open_batch.py"]
+
+[metadata]
+track = "rl"
+category = "desktop-dev"
+difficulty = "hard"
+tags = ["mime", "downloads", "desktop-entry", "python", "office-open-xml"]
+source = "https://github.com/omacom/omarchy/issues/16915"
+difficulty_explanation = "A ZIP can name several possible main parts. The root relationship selects one, and a less specific desktop layer can have the only compatible handler for it. Flattening the defaults or grouping by file type changes the launch order."
+
+[environment]
+network_mode = "no-network"
+
+[verifier]
+environment_mode = "separate"
+network_mode = "no-network"
+timeout_sec = 60
