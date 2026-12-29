@@ -149,6 +149,11 @@ def no_evidence(root):
         [r, c],
         [r, c, ("xl/Workbook.xml", MAIN[XLS])],
         [r, c, (PART + "/", "")],
+        [
+            (REL, xml("Relationships", RNS, rel(PART + "/"))),
+            (CT, xml("Types", CNS, override("/" + PART + "/"))),
+            (PART + "/", ""),
+        ],
         [r, c, part, part],
         [r, r, c, part],
         [r, c, c, part],
@@ -283,6 +288,7 @@ def main(root):
         (sheet, DOC, desk[DOC]),
         (sheet, "text/plain", ASK),
         (sheet, "image/png", ASK),
+        (sheet, "application/x-zip-compressed", ASK),
     ]
     run(
         root,
@@ -299,6 +305,20 @@ def main(root):
         apps,
     )
     run(root, "no layers", [(sheet, ZIP, ASK), (doc[0], BIN, ASK)], [], apps)
+    # An archive handler wins at the desktop layer only if the search
+    # for a document handler fails across every layer.
+    deep = [
+        {ZIP: [desk[ZIP]], BIN: [], XLS: ["gone.desktop"]},
+        {XLS: [desk[ZIP]], PPT: [desk[DOC]], BIN: [desk[XLS]]},
+        {XLS: [desk[XLS]], BIN: ["gone.desktop", desk[BIN]]},
+    ]
+    run(
+        root,
+        "distribution layer and original type fallback",
+        [(sheet, ZIP, desk[XLS]), (slides[0], BIN, desk[BIN])],
+        deep,
+        apps,
+    )
     shared = [
         {XLS: ["other.desktop"], ZIP: ["other.desktop"], DOC: ["other.desktop"]},
         {XLS: [desk[XLS]], DOC: [desk[DOC]]},
